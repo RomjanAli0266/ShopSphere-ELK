@@ -1,0 +1,13 @@
+filebeat.inputs:
+  - type: filestream
+    id: shopsphere-product-service
+    enabled: true
+    paths:
+      - /logs/product-service.log
+    fields:
+      service:
+        name: product-service
+    fields_under_root: true
+
+output.logstash:
+  hosts: ["logstash:5044"]
